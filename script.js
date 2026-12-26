@@ -211,3 +211,150 @@ document.getElementById("bookingForm").addEventListener("submit", e => {
 });
 
 renderMenu();
+
+/* ANIMATED GALLERY */
+
+const slider = document.getElementById("gallerySlider");
+const track = document.getElementById("galleryTrack");
+const slides = [...track.querySelectorAll(".gallery-slide")];
+
+const currentLabel = document.getElementById("galleryCurrent");
+const progress = document.getElementById("galleryProgress");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+let galleryIndex = 0;
+let startX = 0;
+let dragging = false;
+let autoPlay;
+
+function galleryVisible() {
+  return window.innerWidth <= 760 ? 1 : 1;
+}
+
+function galleryMax() {
+  return Math.max(0, slides.length - galleryVisible());
+}
+
+function updateGallery() {
+  galleryIndex = Math.min(Math.max(0, galleryIndex), galleryMax());
+
+  const slideWidth = slides[0].getBoundingClientRect().width;
+  const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+  track.style.transform =
+    `translateX(-${galleryIndex * (slideWidth + gap)}px)`;
+
+  currentLabel.textContent =
+    String(galleryIndex + 1).padStart(2, "0");
+
+  progress.style.width =
+    `${((galleryIndex + 1) / slides.length) * 100}%`;
+}
+
+function nextGallery() {
+  galleryIndex = galleryIndex >= galleryMax() ? 0 : galleryIndex + 1;
+  updateGallery();
+}
+
+function prevGallery() {
+  galleryIndex = galleryIndex <= 0 ? galleryMax() : galleryIndex - 1;
+  updateGallery();
+}
+
+document.getElementById("galleryNext").addEventListener("click", () => {
+  nextGallery();
+  restartAutoplay();
+});
+
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  prevGallery();
+  restartAutoplay();
+});
+
+function stopAutoplay() {
+  clearInterval(autoPlay);
+}
+
+function startAutoplay() {
+  stopAutoplay();
+  if (!lightbox.classList.contains("open")) {
+    autoPlay = setInterval(nextGallery, 5000);
+  }
+}
+
+function restartAutoplay() {
+  startAutoplay();
+}
+
+slider.addEventListener("mouseenter", stopAutoplay);
+slider.addEventListener("mouseleave", startAutoplay);
+
+slider.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+  dragging = true;
+  stopAutoplay();
+}, {passive:true});
+
+slider.addEventListener("touchend", e => {
+  if (!dragging) return;
+
+  const difference = startX - e.changedTouches[0].clientX;
+
+  if (Math.abs(difference) > 45) {
+    difference > 0 ? nextGallery() : prevGallery();
+  }
+
+  dragging = false;
+  startAutoplay();
+}, {passive:true});
+
+slider.addEventListener("click", e => {
+  if (e.target.closest("img")) {
+    const slide = e.target.closest(".gallery-slide");
+    const index = slides.indexOf(slide);
+    openLightbox(index);
+  }
+});
+
+let lightboxIndex = 0;
+
+function openLightbox(index) {
+  lightboxIndex = index;
+  lightboxImage.src = slides[index].querySelector("img").src;
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+  stopAutoplay();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+  startAutoplay();
+}
+
+function changeLightbox(direction) {
+  lightboxIndex = (lightboxIndex + direction + slides.length) % slides.length;
+  lightboxImage.src = slides[lightboxIndex].querySelector("img").src;
+}
+
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+document.getElementById("lightboxNext").addEventListener("click", () => changeLightbox(1));
+document.getElementById("lightboxPrev").addEventListener("click", () => changeLightbox(-1));
+
+lightbox.addEventListener("click", e => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowRight") changeLightbox(1);
+  if (e.key === "ArrowLeft") changeLightbox(-1);
+});
+
+window.addEventListener("resize", updateGallery);
+
+updateGallery();
+startAutoplay();
