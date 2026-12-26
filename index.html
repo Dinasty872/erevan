@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#180b0b">
+  <meta name="description" content="Ресторан Ереван в Кыштыме. Армянская кухня, банкеты и бронирование столиков.">
+  <title>ЕРЕВАН — Ресторан армянской кухни</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-name">ЕРЕВАН</div>
+  <div class="loader-line"><span></span></div>
+</div>
+
+<header class="header">
+  <a href="#home" class="logo">ЕРЕВАН<span>.</span></a>
+
+  <nav class="nav" id="nav">
+    <a href="#about" data-i18n="navAbout">О ресторане</a>
+    <a href="#menu" data-i18n="navMenu">Меню</a>
+    <a href="#banquet" data-i18n="navBanquet">Банкеты</a>
+    <a href="#gallery" data-i18n="navGallery">Галерея</a>
+    <a href="#contacts" data-i18n="navContacts">Контакты</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="lang" id="langBtn">HY</button>
+    <a href="#booking" class="header-book" data-i18n="book">Забронировать</a>
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow"><span></span> KYШТЫМ · ARMENIAN CUISINE</div>
+    <h1 data-i18n="heroTitle">ВКУС<br>НАСТОЯЩЕЙ<br><em>АРМЕНИИ</em></h1>
+    <p data-i18n="heroText">Традиции гостеприимства, блюда с характером и атмосфера, в которую хочется возвращаться.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary" data-i18n="heroMenu">Открыть меню <span>↗</span></a>
+      <a href="#booking" class="btn-outline" data-i18n="heroBook">Забронировать столик</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>40°27' N · KYШТЫМ</span>
+    <span>ТРАДИЦИИ · ВКУС · ГОСТЕПРИИМСТВО</span>
+    <a href="#about">SCROLL ↓</a>
+  </div>
+  <div class="hero-number">01</div>
+</section>
+
+<section class="intro section" id="about">
+  <div class="section-label reveal">01 / <span data-i18n="aboutLabel">НАША ФИЛОСОФИЯ</span></div>
+  <div class="intro-grid">
+    <div class="intro-heading reveal">
+      <h2 data-i18n="aboutTitle">Место,<br>где вкус<br><em>становится</em><br>воспоминанием.</h2>
+    </div>
+    <div class="intro-info reveal">
+      <div class="photo-frame photo-interior">
+        <img src="images/interior.jpg" alt="Интерьер ресторана Ереван" onerror="this.style.display='none'">
+        <span class="photo-placeholder">ВАШЕ ФОТО ИНТЕРЬЕРА</span>
+      </div>
+      <p data-i18n="aboutText">Мы объединяем культуру армянского гостеприимства, любовь к хорошей кухне и атмосферу настоящего отдыха. Здесь важна каждая деталь — от первого приветствия до последнего блюда.</p>
+      <a href="#menu" class="text-link" data-i18n="discover">ОТКРЫТЬ МЕНЮ ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section section" id="menu">
+  <div class="section-label reveal">02 / <span data-i18n="menuLabel">НАША КУХНЯ</span></div>
+  <div class="section-heading reveal">
+    <h2 data-i18n="menuTitle">Вкус, который<br><em>говорит сам за себя.</em></h2>
+    <p data-i18n="menuSub">Выберите то, что создаст ваш вечер.</p>
+  </div>
+
+  <div class="menu-tabs" id="menuTabs"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="menu-note" data-i18n="menuNote">Демонстрационное меню. Актуальные блюда и цены будут добавлены перед публикацией.</p>
+</section>
+
+<section class="quote-section">
+  <div class="quote-bg"></div>
+  <div class="quote-content reveal">
+    <span>«</span>
+    <h2 data-i18n="quote">Гостеприимство —<br>это искусство,<br><em>которое мы любим.</em></h2>
+    <small>ԵՐԵՎԱՆ · ARMENIAN HOSPITALITY</small>
+  </div>
+</section>
+
+<section class="banquet section" id="banquet">
+  <div class="section-label reveal">03 / <span data-i18n="banquetLabel">ВАШИ ОСОБЕННЫЕ ДНИ</span></div>
+  <div class="banquet-grid">
+    <div class="banquet-photo reveal">
+      <img src="images/banquet.jpg" alt="Банкетный зал" onerror="this.style.display='none'">
+      <span class="photo-placeholder">ВАШЕ ФОТО БАНКЕТА</span>
+      <div class="banquet-index">EREVAN / EVENTS</div>
+    </div>
+    <div class="banquet-content reveal">
+      <h2 data-i18n="banquetTitle">Поводы<br>собираться<br><em>вместе.</em></h2>
+      <p data-i18n="banquetText">Свадьбы, дни рождения, семейные торжества и корпоративные вечера. Создайте событие, которое останется в памяти.</p>
+      <ul>
+        <li data-i18n="event1">Свадебные торжества</li>
+        <li data-i18n="event2">Дни рождения</li>
+        <li data-i18n="event3">Корпоративные мероприятия</li>
+        <li data-i18n="event4">Семейные встречи</li>
+      </ul>
+      <a href="#booking" class="btn-primary" data-i18n="banquetButton">Обсудить мероприятие ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery section" id="gallery">
+  <div class="section-label reveal">04 / <span data-i18n="galleryLabel">АТМОСФЕРА</span></div>
+  <div class="section-heading reveal">
+    <h2 data-i18n="galleryTitle">В деталях <em>нашего мира.</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item gallery-tall reveal">
+      <img src="images/gallery-1.jpg" alt="Ресторан Ереван" onerror="this.style.display='none'">
+      <span class="photo-placeholder">ФОТО 01</span>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="images/gallery-2.jpg" alt="Блюда ресторана" onerror="this.style.display='none'">
+      <span class="photo-placeholder">ФОТО 02</span>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="images/gallery-3.jpg" alt="Атмосфера ресторана" onerror="this.style.display='none'">
+      <span class="photo-placeholder">ФОТО 03</span>
+    </div>
+  </div>
+</section>
+
+<section class="booking section" id="booking">
+  <div class="booking-grid">
+    <div class="booking-info reveal">
+      <div class="section-label">05 / RESERVATION</div>
+      <h2 data-i18n="bookingTitle">Ваш столик<br><em>уже ждёт.</em></h2>
+      <p data-i18n="bookingText">Оставьте детали вашего визита. Мы подготовим сообщение для подтверждения бронирования.</p>
+      <div class="booking-phone">
+        <small data-i18n="phoneLabel">ПОЗВОНИТЬ НАМ</small>
+        <a href="tel:+79000889919">+7 900 088-99-19 ↗</a>
+      </div>
+    </div>
+
+    <form class="booking-form reveal" id="bookingForm">
+      <label data-i18n="nameLabel">Ваше имя</label>
+      <input id="guestName" type="text" placeholder="Имя" required maxlength="60">
+
+      <label data-i18n="phoneFormLabel">Номер телефона</label>
+      <input id="guestPhone" type="tel" placeholder="+7 ___ ___-__-__" required>
+
+      <div class="form-row">
+        <div>
+          <label data-i18n="dateLabel">Дата</label>
+          <input id="guestDate" type="date" required>
+        </div>
+        <div>
+          <label data-i18n="timeLabel">Время</label>
+          <input id="guestTime" type="time" required>
+        </div>
+      </div>
+
+      <label data-i18n="peopleLabel">Количество гостей</label>
+      <select id="guestCount">
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7+">7+</option>
+      </select>
+
+      <label data-i18n="commentLabel">Пожелания</label>
+      <textarea id="guestComment" placeholder="Ваши пожелания..."></textarea>
+
+      <button class="btn-primary submit-btn" type="submit" data-i18n="submitBooking">Отправить в WhatsApp ↗</button>
+      <p class="form-hint" data-i18n="formHint">Отправка откроет WhatsApp с готовой заявкой. Бронирование подтверждается рестораном.</p>
+    </form>
+  </div>
+</section>
+
+<section class="contacts section" id="contacts">
+  <div class="section-label reveal">06 / <span data-i18n="contactsLabel">МЫ ЖДЁМ ВАС</span></div>
+  <div class="contacts-grid">
+    <div class="reveal">
+      <h2 data-i18n="contactsTitle">До встречи<br><em>в Ереване.</em></h2>
+    </div>
+    <div class="contact-details reveal">
+      <div><small data-i18n="addressLabel">АДРЕС</small><p>г. Кыштым, ул. Фрунзе, 1</p></div>
+      <div><small data-i18n="hoursLabel">ВРЕМЯ РАБОТЫ</small><p>Ежедневно · 11:00–00:00</p></div>
+      <div><small data-i18n="contactPhone">ТЕЛЕФОН</small><p><a href="tel:+79000889919">+7 900 088-99-19</a></p></div>
+      <div class="contact-actions">
+        <a href="https://wa.me/79000889919" class="btn-primary" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a href="https://yandex.ru/maps/?text=Кыштым%20Фрунзе%201" target="_blank" rel="noopener" class="btn-outline" data-i18n="route">Построить маршрут ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="map-placeholder">
+    <span>EREVAN · KYШТЫМ</span>
+    <a href="https://yandex.ru/maps/?text=Кыштым%20Фрунзе%201" target="_blank" rel="noopener" data-i18n="mapLink">Открыть карту ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <a href="#home" class="footer-logo">ЕРЕВАН<span>.</span></a>
+  <p>ARMENIAN CUISINE · KYШТЫМ</p>
+  <span>© <span id="year"></span> EREVAN</span>
+</footer>
+
+<a class="floating-phone" href="tel:+79000889919" aria-label="Позвонить">☎</a>
+
+<script src="script.js"></script>
+</body>
+</html>
